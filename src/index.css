@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #FAF8F4;
+    --bg-surface: #FFFFFF;
+    --bg-surface-alt: #F2EEE6;
+    --bg-elevated: #ECE6DA;
+    --text-primary: #171512;
+    --text-secondary: #5C564B;
+    --text-muted: #7C7567;
+    --accent-gold: #9A7418;
+    --accent-gold-strong: #B0851B;
+    --accent-gold-soft: rgba(154, 116, 24, 0.12);
+    --accent-on-gold: #FFFFFF;
+    --border-subtle: rgba(26, 22, 16, 0.1);
+    --border-gold: rgba(154, 116, 24, 0.3);
+    --danger: #B91C1C;
+    --success: #15803D;
+    --warning: #B45309;
+    --font-display: "Outfit", "Cairo", system-ui, sans-serif;
+    --font-body: "Outfit", "Cairo", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  .dark {
+    --bg-canvas: #0A0A0B;
+    --bg-surface: #131315;
+    --bg-surface-alt: #1A1A1E;
+    --bg-elevated: #222227;
+    --text-primary: #F4F1EA;
+    --text-secondary: #B4AEA0;
+    --text-muted: #847E71;
+    --accent-gold: #D4AF37;
+    --accent-gold-strong: #E4C358;
+    --accent-gold-soft: rgba(212, 175, 55, 0.14);
+    --accent-on-gold: #0A0A0B;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-gold: rgba(212, 175, 55, 0.28);
+    --danger: #F87171;
+    --success: #4ADE80;
+    --warning: #FBBF24;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  /* Optical weight compensation for light text on obsidian */
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  [dir="rtl"] body {
+    font-family: "Cairo", "Outfit", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] .font-display {
+    font-family: "Cairo", "Outfit", system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-gold);
+}
+
+/* Markdown prose formatting */
+.hamyd-prose {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+.hamyd-prose p {
+  margin-bottom: 0.65rem;
+}
+.hamyd-prose p:last-child {
+  margin-bottom: 0;
+}
+.hamyd-prose ul, .hamyd-prose ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  padding: 0;
+}
+[dir="rtl"] .hamyd-prose ul, [dir="rtl"] .hamyd-prose ol {
+  margin: 0.5rem 1.25rem 0.75rem 0;
+}
+.hamyd-prose ul {
+  list-style-type: disc;
+}
+.hamyd-prose ol {
+  list-style-type: decimal;
+}
+.hamyd-prose li {
+  margin-bottom: 0.25rem;
+}
+.hamyd-prose h1, .hamyd-prose h2, .hamyd-prose h3 {
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-primary);
+}
+.hamyd-prose h1 { font-size: 1.25rem; }
+.hamyd-prose h2 { font-size: 1.12rem; }
+.hamyd-prose h3 { font-size: 1rem; }
+.hamyd-prose strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.hamyd-prose a {
+  color: var(--accent-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.hamyd-prose blockquote {
+  border-inline-start: 2px solid var(--border-gold);
+  padding-inline-start: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0.65rem 0;
+}
+.hamyd-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.hamyd-prose th, .hamyd-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.65rem;
+  text-align: start;
+}
+.hamyd-prose th {
+  background: var(--bg-surface-alt);
+  font-weight: 600;
+}
+.hamyd-prose :not(pre) > code {
+  background: var(--bg-surface-alt);
+  color: var(--accent-gold);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.86em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

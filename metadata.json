@@ -1,0 +1,6 @@
+{
+  "name": "HAMYD AI",
+  "description": "Premium black-and-gold multilingual AI assistant supporting Moroccan Darija, Arabic RTL, French, and English with real-time chat, voice assistant, image studio, document analysis, writing studio, personal memory, offline mode, and Royal Dama strategy game.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
